@@ -4,23 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rotation &amp; Swing Mobility Plan</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #faf6ec;
-    --cream-card: #ffffff;
+    --paper: #f7f4ec;
+    --card: #ffffff;
+    --ink: #1c231f;
+    --ink-soft: #666b62;
     --fairway: #1b4332;
-    --fairway-light: #2d6a4f;
-    --gold: #b8912f;
-    --ink: #26241f;
-    --ink-soft: #5a5648;
-    --line: #e5decb;
-    --danger: #a13b2b;
+    --accent: #b3261e;
+    --line: #e1dcc9;
+    --danger-bg: #f8ece9;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--cream);
+    background: var(--paper);
     color: var(--ink);
     font-family: 'Inter', sans-serif;
     line-height: 1.55;
@@ -28,148 +27,183 @@
   }
   header {
     background: var(--fairway);
-    color: var(--cream);
-    padding: 32px 20px 26px;
+    color: #fff;
+    padding: 30px 20px 22px;
     text-align: center;
-    border-bottom: 4px solid var(--gold);
+    border-bottom: 3px solid var(--accent);
   }
   header h1 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 38px;
+    font-size: 32px;
     letter-spacing: 0.5px;
     margin: 0 0 6px;
     text-transform: uppercase;
   }
-  header p {
-    margin: 0;
-    font-size: 14px;
-    color: #d8e6dd;
+  header .stat-line {
+    font-size: 13px;
+    color: #cfe0d5;
+    font-weight: 500;
   }
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+  header .stat-line b { color: #fff; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
   .card {
-    background: var(--cream-card);
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 22px 24px;
-    margin-top: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    margin-top: 22px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
   }
   .card h2 {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 24px;
+    font-weight: 700;
+    font-size: 22px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: var(--fairway);
-    margin: 0 0 4px;
+    color: var(--ink);
+    margin: 0;
+  }
+  .card .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--accent);
+    white-space: nowrap;
   }
   .card .sub {
     font-size: 13px;
     color: var(--ink-soft);
-    margin-bottom: 16px;
+    margin: -8px 0 14px;
   }
   .note {
-    background: #fbf3e4;
-    border-left: 3px solid var(--gold);
-    padding: 12px 14px;
-    font-size: 14px;
-    border-radius: 4px;
+    background: var(--paper);
+    border-left: 3px solid var(--fairway);
+    padding: 11px 14px;
+    font-size: 13.5px;
     margin: 14px 0;
   }
   .warn {
-    background: #f7e9e6;
-    border-left: 3px solid var(--danger);
-    padding: 12px 14px;
-    font-size: 14px;
-    border-radius: 4px;
+    background: var(--danger-bg);
+    border-left: 3px solid var(--accent);
+    padding: 11px 14px;
+    font-size: 13.5px;
     margin: 14px 0;
-    color: #6e2718;
+    color: #7a2019;
   }
-  .exercise {
+  .exercise, .fault {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 4px 12px;
     border-top: 1px solid var(--line);
-    padding: 16px 0;
+    padding: 13px 0;
   }
-  .exercise:first-child { border-top: none; padding-top: 4px; }
-  .exercise h3 {
+  .exercise:first-child, .fault:first-child { border-top: none; padding-top: 2px; }
+  .exercise .num, .fault .num {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 19px;
-    margin: 0 0 4px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--fairway);
+    line-height: 1.3;
+  }
+  .exercise h3, .fault h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin: 0;
     color: var(--ink);
+    grid-column: 2;
   }
   .exercise .meta {
-    font-size: 12.5px;
-    color: var(--gold);
+    grid-column: 2;
+    font-size: 11.5px;
+    color: var(--ink-soft);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.3px;
-    margin-bottom: 6px;
   }
-  .exercise p { margin: 4px 0; font-size: 14.5px; }
-  .fault {
-    border-top: 1px solid var(--line);
-    padding: 16px 0;
-  }
-  .fault:first-child { border-top: none; padding-top: 4px; }
-  .fault h3 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 19px;
-    margin: 0 0 4px;
-    color: var(--fairway-light);
-  }
+  .exercise p, .fault p { grid-column: 2; margin: 3px 0 0; font-size: 14px; }
   .fault .cue {
+    grid-column: 2;
     display: inline-block;
     background: var(--fairway);
-    color: var(--cream);
-    font-size: 12px;
-    padding: 2px 9px;
-    border-radius: 20px;
-    margin: 2px 5px 2px 0;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin: 4px 6px 0 0;
   }
-  .fault p { font-size: 14.5px; margin: 6px 0; }
-  label { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); display: block; margin: 12px 0 4px; }
+  label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); display: block; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.3px; }
   select, textarea, input[type="date"] {
     width: 100%;
     padding: 9px 10px;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 4px;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-    background: var(--cream);
+    background: var(--paper);
     color: var(--ink);
   }
-  textarea { resize: vertical; min-height: 60px; }
+  textarea { resize: vertical; min-height: 56px; }
   .row { display: flex; gap: 14px; flex-wrap: wrap; }
   .row > div { flex: 1; min-width: 140px; }
   button {
     margin-top: 16px;
+    margin-right: 8px;
     background: var(--fairway);
-    color: var(--cream);
+    color: #fff;
     border: none;
-    padding: 11px 20px;
-    border-radius: 6px;
+    padding: 10px 20px;
+    border-radius: 4px;
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.4px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
     cursor: pointer;
   }
-  button:hover { background: var(--fairway-light); }
-  button.secondary {
-    background: transparent;
+  button:hover { background: #163828; }
+  button.secondary { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+  button.secondary:hover { color: var(--accent); border-color: var(--accent); }
+  .scoreline {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .scoreline .cell {
+    flex: 1;
+    text-align: center;
+    padding: 9px 6px;
+    border-right: 1px solid var(--line);
+  }
+  .scoreline .cell:last-child { border-right: none; }
+  .scoreline .cell .n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
     color: var(--fairway);
-    border: 1px solid var(--fairway);
+    display: block;
   }
-  .log-entry {
-    border-top: 1px solid var(--line);
-    padding: 10px 0;
-    font-size: 13.5px;
+  .scoreline .cell .l {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
-  .log-entry .d { color: var(--gold); font-weight: 600; }
-  #saveMsg { font-size: 13px; color: var(--fairway-light); margin-top: 8px; display: none; }
+  .log-entry { border-top: 1px solid var(--line); padding: 9px 0; font-size: 13px; }
+  .log-entry .d { color: var(--accent); font-weight: 700; }
+  #saveMsg { font-size: 13px; color: var(--fairway); font-weight: 600; margin-top: 8px; display: none; }
   .storage-warn { font-size: 12px; color: var(--ink-soft); margin-top: 10px; display: none; }
 </style>
 </head>
@@ -177,74 +211,130 @@
 
 <header>
   <h1>Rotation &amp; Swing Mobility Plan</h1>
-  <p>Built to unlock backswing turn &mdash; gently, and on your terms</p>
+  <div class="stat-line">Whalebone <b>114</b> &rarr; Hartswood <b>107</b> &middot; next fix isn't a new club, it's the turn</div>
 </header>
 
 <div class="wrap">
 
   <div class="card">
-    <h2>Why This, Why Now</h2>
-    <p>Across your recent swing videos, the shoulders consistently turn less than the arms do getting the club to the top &mdash; poor hip-shoulder separation. That forces a compensation on the way down (arms/hands taking over instead of the body unwinding), which is a strong match for the outside-in path already flagged in your SwingSync data. Your rotation test backed this up: limited turn both ways, with muscle strain on quick rotation and suspected hip restriction too.</p>
-    <div class="note">The aim isn't to chase a huge shoulder turn overnight. It's to build controlled range over weeks, so the extra turn is actually available and repeatable under swing speed &mdash; not just reachable when you consciously force it.</div>
-    <div class="warn">Rule for every session: move into range slowly and stop at a firm stretch, never a sharp or shooting sensation. If anything radiates down an arm or leg, or lingers past a day, stop the routine and get it looked at before continuing.</div>
+    <div class="card-head"><h2>Why This, Why Now</h2><span class="tag">Diagnosis</span></div>
+    <p>Across your swing videos the shoulders turn less than the arms do getting the club to the top &mdash; poor hip-shoulder separation. That forces the hands to save the shot on the way down, which lines up exactly with the outside-in path SwingSync has been flagging. Your own rotation test confirmed it: tight both ways, plus the shoulder and wrists limiting how far the club can get round behind your head.</p>
+    <div class="note">Not chasing a huge turn overnight &mdash; building controlled range over weeks so it's actually available at swing speed, not just reachable when forced. Daily is fine; this is mobility work, not training load.</div>
+    <div class="warn">Ease into every stretch, stop at a firm hold, never sharp or shooting. Right shoulder gets the smaller-range version of everything below given its history &mdash; specialist visit still stands.</div>
   </div>
 
   <div class="card">
-    <h2>Mobility Routine</h2>
-    <div class="sub">3&ndash;4x per week, ideally before range sessions too. 5&ndash;8 minutes total.</div>
+    <div class="card-head"><h2>Trunk &amp; Hip Mobility</h2><span class="tag">Daily &middot; 6 min</span></div>
 
     <div class="exercise">
-      <h3>1. Seated Thoracic Rotation</h3>
-      <div class="meta">2 sets x 8 slow reps each side</div>
-      <p>Sit on a chair, feet flat, arms crossed over chest. Rotate your upper body slowly to one side as far as comfortable, hold 2 seconds, return to centre, then the other side. Hips stay square &mdash; only the ribcage turns.</p>
+      <span class="num">1</span>
+      <h3>Seated Thoracic Rotation</h3>
+      <div class="meta">2 x 8 slow reps each side</div>
+      <p>Arms crossed over chest, rotate slowly to one side as far as comfortable, hold 2 seconds, return, other side. Hips stay square &mdash; only the ribcage turns.</p>
     </div>
 
     <div class="exercise">
-      <h3>2. Open Book Stretch</h3>
-      <div class="meta">2 sets x 6 slow reps each side, held 3&ndash;5 seconds at end range</div>
-      <p>Lie on your side, knees bent to 90&deg;, arms out in front together. Slowly open the top arm across your body toward the floor behind you, letting your gaze follow your hand, keeping knees pinned together. This isolates thoracic rotation without the hips helping out.</p>
+      <span class="num">2</span>
+      <h3>Open Book Stretch</h3>
+      <div class="meta">2 x 6 reps each side, hold 3&ndash;5s</div>
+      <p>Lie on your side, knees at 90&deg;, arms stacked in front. Open the top arm across your body toward the floor behind you, knees pinned together.</p>
     </div>
 
     <div class="exercise">
-      <h3>3. Hip 90/90 Switches</h3>
-      <div class="meta">2 sets x 6 slow switches each direction</div>
-      <p>Sit on the floor, both knees bent to 90&deg;, one leg in front, one out to the side. Rotate through the hips to switch the legs to the opposite sides, keeping your chest tall. Go slow &mdash; this is about control, not speed.</p>
+      <span class="num">3</span>
+      <h3>Hip 90/90 Switches</h3>
+      <div class="meta">2 x 6 switches each direction</div>
+      <p>Both knees bent 90&deg;, one leg in front, one out to the side. Rotate through the hips to swap sides, chest tall, slow and controlled.</p>
     </div>
 
     <div class="exercise">
-      <h3>4. Standing Rotation Check (progress marker only)</h3>
-      <div class="meta">Once a week, not a workout &mdash; just a slow measure</div>
-      <p>Same test as before: arms crossed, golf posture, turn shoulders slowly as far as comfortable. Note roughly how far you get (e.g. "lead shoulder past back foot" or "halfway") in the log below. This is your marker for whether the range is actually opening up over time.</p>
+      <span class="num">4</span>
+      <h3>Standing Rotation Check</h3>
+      <div class="meta">Weekly &mdash; progress marker, not a rep</div>
+      <p>Arms crossed, golf posture, turn slowly as far as comfortable. Log roughly how far you get below &mdash; that's your proof it's working.</p>
     </div>
   </div>
 
   <div class="card">
-    <h2>Swing Checkpoints Once You're Turning</h2>
-    <div class="sub">These connect the mobility work back to what's shown up in your swing analysis.</div>
+    <div class="card-head"><h2>Shoulder &amp; Wrist Mobility</h2><span class="tag">Daily &middot; 6 min</span></div>
+    <div class="sub">Right shoulder: smaller range throughout, given the history.</div>
+
+    <div class="exercise">
+      <span class="num">1</span>
+      <h3>Cross-Body Shoulder Stretch</h3>
+      <div class="meta">2 x 20&ndash;30s hold each side</div>
+      <p>Arm straight across chest, other forearm gently pulls it closer. Back-of-shoulder range that lets the club go further round behind your head.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="num">2</span>
+      <h3>Sleeper Stretch</h3>
+      <div class="meta">2 x 20&ndash;30s hold each side</div>
+      <p>Lie on your side, bottom arm at 90&deg;, elbow bent 90&deg; forward. Other hand gently presses the forearm toward the floor &mdash; unlocks the trail-arm fold at the top.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="num">3</span>
+      <h3>Overhead Reach &amp; Lean</h3>
+      <div class="meta">2 x 20&ndash;30s hold each side</div>
+      <p>Reach one arm overhead, lean gently to the opposite side. Down the side of the back and shoulder &mdash; the "club up and behind the head" range.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="num">4</span>
+      <h3>Towel/Club Pass-Throughs</h3>
+      <div class="meta">2 x 8&ndash;10 slow reps</div>
+      <p>Wide overhand grip on a towel or spare club. Raise overhead and continue back behind your head as far as comfortable, then return. Widen your grip if too restricted &mdash; range before narrowing.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="num">5</span>
+      <h3>Wrist Flexor &amp; Extensor Stretch</h3>
+      <div class="meta">2 x 20&ndash;30s each direction, both wrists</div>
+      <p>Arm out, palm up, gently pull fingers back for the underside; palm down, pull the other way for the top. Feeds straight into the wrist hinge and release through impact.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="num">6</span>
+      <h3>Wrist Circles &amp; Prayer Stretch</h3>
+      <div class="meta">10 circles each way, then 20&ndash;30s prayer hold</div>
+      <p>Slow circles to loosen generally, then palms together at chest height, fingers up, lower hands keeping palms glued together.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Swing Checkpoints Once You're Turning</h2><span class="tag">Whalebone &amp; Hartswood</span></div>
 
     <div class="fault">
+      <span class="num">A</span>
       <h3>Outside-in Path on Irons</h3>
-      <p>As shoulder turn increases, check whether the downswing starts to feel like it's led by the body unwinding rather than the arms throwing the club. This is what your existing cue is aiming at:</p>
+      <p>As turn opens up, check the downswing starts feeling body-led rather than arm-thrown.</p>
       <span class="cue">Elbow tuck on downswing</span>
       <span class="cue">Right shoulder under and through</span>
     </div>
 
     <div class="fault">
+      <span class="num">B</span>
       <h3>Overclosing (9 iron / 4 hybrid)</h3>
-      <p>With more body rotation available, the hands shouldn't need to work as hard to square the face &mdash; less overclosing should follow naturally. Keep the existing hybrid cue while you build range:</p>
+      <p>More rotation should mean the hands don't need to work as hard to square the face.</p>
       <span class="cue">Hold the face slightly through impact on the hybrid</span>
     </div>
 
     <div class="fault">
+      <span class="num">C</span>
       <h3>Driver</h3>
-      <p>More coil should make the door-handle forearm rotation feel more natural rather than forced at the last second:</p>
+      <p>More coil should make the forearm rotation feel natural rather than forced late.</p>
       <span class="cue">Forearm rotation like a door handle for the driver</span>
     </div>
   </div>
 
   <div class="card">
-    <h2>Session Log</h2>
-    <div class="sub">Quick log after each mobility session or range visit. Saved on this device.</div>
+    <div class="card-head"><h2>Session Log</h2><span class="tag">30 seconds, keeps you honest</span></div>
+
+    <div class="scoreline">
+      <div class="cell"><span class="n" id="streakDays">0</span><span class="l">Day Streak</span></div>
+      <div class="cell"><span class="n" id="streakTotal">0</span><span class="l">Sessions Logged</span></div>
+    </div>
 
     <label for="logDate">Date</label>
     <input type="date" id="logDate">
@@ -270,17 +360,27 @@
           <option value="Sharp or radiating - stopped">Sharp or radiating &mdash; stopped</option>
         </select>
       </div>
+      <div>
+        <label for="logShoulder">Shoulders/wrists today</label>
+        <select id="logShoulder">
+          <option value="">Select&hellip;</option>
+          <option value="Left shoulder tighter than usual">Left shoulder tighter than usual</option>
+          <option value="Right shoulder tighter than usual">Right shoulder tighter than usual</option>
+          <option value="Both feeling similar to last time">Both feeling similar to last time</option>
+          <option value="Noticeably looser">Noticeably looser</option>
+        </select>
+      </div>
     </div>
 
     <label for="logNotes">Notes</label>
     <textarea id="logNotes" placeholder="e.g. lead shoulder got past back foot on the standing check, elbow tuck felt easier on the range..."></textarea>
 
-    <button onclick="saveLog()">Save Entry</button>
-    <button class="secondary" onclick="clearLog()">Clear All Entries</button>
+    <button onclick="saveLog()">Log Entry</button>
+    <button class="secondary" onclick="clearLog()">Clear All</button>
     <div id="saveMsg">Saved.</div>
     <div class="storage-warn" id="storageWarn">Using temporary session storage &mdash; entries won't persist after this tab closes.</div>
 
-    <div id="logList" style="margin-top:18px;"></div>
+    <div id="logList" style="margin-top:16px;"></div>
   </div>
 
 </div>
@@ -306,11 +406,43 @@
   function loadEntries() {
     var raw = store.getItem(STORAGE_KEY);
     if (!raw) { return []; }
-    try {
-      return JSON.parse(raw);
-    } catch (e) {
-      return [];
+    try { return JSON.parse(raw); } catch (e) { return []; }
+  }
+
+  function updateStreak() {
+    var entries = loadEntries();
+    document.getElementById('streakTotal').textContent = entries.length;
+    var dates = [];
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].date) { dates.push(entries[i].date); }
     }
+    dates.sort();
+    dates.reverse();
+    var uniqueDates = [];
+    for (var j = 0; j < dates.length; j++) {
+      if (uniqueDates.indexOf(dates[j]) === -1) { uniqueDates.push(dates[j]); }
+    }
+    var streak = 0;
+    if (uniqueDates.length > 0) {
+      var today = new Date();
+      today.setHours(0,0,0,0);
+      var mostRecent = new Date(uniqueDates[0]);
+      var dayDiff = Math.round((today - mostRecent) / 86400000);
+      if (dayDiff <= 1) {
+        streak = 1;
+        var cursor = mostRecent;
+        for (var k = 1; k < uniqueDates.length; k++) {
+          var prevDay = new Date(cursor);
+          prevDay.setDate(prevDay.getDate() - 1);
+          var thisDate = new Date(uniqueDates[k]);
+          if (thisDate.getTime() === prevDay.getTime()) {
+            streak++;
+            cursor = thisDate;
+          } else { break; }
+        }
+      }
+    }
+    document.getElementById('streakDays').textContent = streak;
   }
 
   function renderEntries() {
@@ -318,7 +450,8 @@
     var list = document.getElementById('logList');
     list.innerHTML = '';
     if (entries.length === 0) {
-      list.innerHTML = '<div class="sub">No entries yet.</div>';
+      list.innerHTML = '<div class="sub" style="margin-top:0;">No entries yet.</div>';
+      updateStreak();
       return;
     }
     for (var i = entries.length - 1; i >= 0; i--) {
@@ -327,9 +460,11 @@
       div.className = 'log-entry';
       div.innerHTML = '<span class="d">' + (e.date || 'No date') + '</span> &middot; ' +
         (e.rotation || '-') + ' &middot; ' + (e.discomfort || '-') +
+        (e.shoulder ? ' &middot; ' + e.shoulder : '') +
         (e.notes ? '<br>' + e.notes : '');
       list.appendChild(div);
     }
+    updateStreak();
   }
 
   function saveLog() {
@@ -338,12 +473,14 @@
       date: document.getElementById('logDate').value,
       rotation: document.getElementById('logRotation').value,
       discomfort: document.getElementById('logDiscomfort').value,
+      shoulder: document.getElementById('logShoulder').value,
       notes: document.getElementById('logNotes').value
     });
     store.setItem(STORAGE_KEY, JSON.stringify(entries));
     document.getElementById('logNotes').value = '';
     document.getElementById('logRotation').value = '';
     document.getElementById('logDiscomfort').value = '';
+    document.getElementById('logShoulder').value = '';
     var msg = document.getElementById('saveMsg');
     msg.style.display = 'block';
     setTimeout(function () { msg.style.display = 'none'; }, 2000);
